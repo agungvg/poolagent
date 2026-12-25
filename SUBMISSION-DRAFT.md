@@ -1,17 +1,18 @@
 # PoolAgent — submission draft (BNB Privacy Hackathon, Privacy Pools track)
 
-Status: **draft only — nothing registered, submitted, pushed, deployed, or
-posted.** Track: Privacy Pools — Private Payments, Swaps, and Yield ($2,500).
-Deadline per POC-REPORT: 16 Jan 2027, 06:59 WIB. Every placeholder below is
+Status: **codebase + app website published 2026-12-25 (owner-approved);
+nothing registered, submitted, or posted — X post and video still TODO.**
+Track: Privacy Pools — Private Payments, Swaps, and Yield ($2,500).
+Deadline per POC-REPORT: 16 Jan 2027, 06:59 WIB. Remaining placeholders are
 filled at submission time, after the owner's explicit approval for each
-external step (push, deploy, post, register, any signature/funding).
+external step (post, register, video upload, any signature/funding).
 
 ## The 4 required links
 
 | # | Link | Placeholder | What fills it |
 |---|---|---|---|
-| 1 | Codebase | `TODO_CODEBASE_URL` | Public repo URL after push (owner tap). Must not contain `docs/demo.mp4`, `.poolagent/`, or any store file — all gitignored |
-| 2 | App website | `TODO_APP_URL` | Hosted `web/` static page (owner tap to deploy). Page labels itself an illustrative walkthrough |
+| 1 | Codebase | https://github.com/agungvg/poolagent | Public repo, pushed 2026-12-25, remote tree verified 39 files. Contains no `docs/demo.mp4`, `.poolagent/`, or store file — all gitignored |
+| 2 | App website | https://poolagent.vercel.app | Hosted `web/` static page, Vercel production (personal agungvg), deployed 2026-12-25, live 200 verified. Page labels itself an illustrative walkthrough |
 | 3 | X post | `TODO_X_POST_URL` | URL of the thread below after posting (owner tap). Post only after links 1–2 exist so the thread can point at them |
 | 4 | Video pitch | `TODO_VIDEO_URL` | Upload of `docs/demo.mp4` (2–3 min, 1080p, English TTS + burned captions; gitignored local file) to the platform the form accepts |
 
@@ -88,13 +89,14 @@ Post 4 (honesty + links):
 
 > Honest status: demo settlement is simulated and the local proof is a labeled witness check, not Groth16. Production proving uses the official @0xbow SDK on the live BNB pool.
 >
-> Code: TODO_CODEBASE_URL
-> Demo: TODO_APP_URL
+> Code: https://github.com/agungvg/poolagent
+> Demo: https://poolagent.vercel.app
 > Video: TODO_VIDEO_URL
 
-Character counts: 197 / 251 / 258 / 240 (each ≤280, recounted 2026-12-25
-re-audit); the placeholder URLs must be swapped for real links and recounted before
-posting — a long URL can push post 4 over 280.
+Character counts: 197 / 251 / 258 / 275 raw for post 4 with real code/demo
+links and `TODO_VIDEO_URL` still in place (recounted 2026-12-25 after publish;
+X counts each URL as 23 chars, so post 4 is ~257 X-weighted). Recount post 4
+once the real video URL replaces the placeholder, before posting.
 
 ## Hinkal variant note
 
