@@ -1,0 +1,30 @@
+{
+  "bin": {
+    "poolagent": "dist/src/cli.js",
+    "poolagent-mcp": "dist/src/mcp.js"
+  },
+  "dependencies": {
+    "poseidon-lite": "^0.3.0"
+  },
+  "description": "PoolAgent \u2014 private agent payments on BNB Chain via Privacy Pools v2 concepts, with an honestly-labeled local harness",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "poolagent",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "contracts:build": "forge build",
+    "contracts:test": "forge test -vv",
+    "demo": "npm run build && node dist/src/cli.js demo",
+    "mcp": "npm run build && node dist/src/mcp.js",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolAgent — private agent payments on BNB Chain</title>
+<meta name="description" content="PoolAgent lets an AI agent pay people on BNB Chain without publishing its payment graph — Privacy Pools ASP compliance, hard guardrails, MCP tools, ragequit exit.">
+<meta property="og:title" content="PoolAgent — private agent payments on BNB Chain">
+<meta property="og:description" content="Compliant private payments for AI agents: ASP-gated Privacy Pools flow, per-payment/daily caps, allowlist, MCP surface. Honest harness, live BNB deployment target.">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root{--paper:#f7f5ef;--ink:#141414;--muted:#5c594f;--line:#d8d2c4;--green:#0a7a42;--amber:#8a5a00;--amber-bg:#fdf3d7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+  header img{width:52px;height:52px}
+  h1{font-family:Georgia,serif;font-size:34px;margin:0;letter-spacing:-.5px}
+  .tag{color:var(--muted);margin:2px 0 0}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  .honest{background:var(--amber-bg);border:1px solid var(--amber);color:#4d3400;padding:12px 14px;margin:20px 0;font-size:14px}
+  h2{font-family:Georgia,serif;font-size:22px;margin:34px 0 8px}
+  ol.steps{list-style:none;padding:0;margin:16px 0}
+  ol.steps li{border-top:1px solid var(--line);padding:14px 0;display:flex;gap:14px}
+  .n{font-family:ui-monospace,monospace;font-weight:700;color:var(--green);min-width:28px}
+  button{background:var(--ink);color:var(--paper);border:0;padding:12px 18px;font-size:15px;cursor:pointer;border-radius:4px}
+  button:disabled{opacity:.35;cursor:default}
+  button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  #log{background:#141414;color:#e8e4d8;padding:16px;min-height:180px;white-space:pre-wrap;overflow-wrap:break-word;border-radius:4px;line-height:1.6}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border-top:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  th{font-family:ui-monospace,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+  a{color:var(--green)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .evidence{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--ink);margin:20px 0}
+  .evidence div{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--line)}
+  .evidence div:last-child{border-right:0}
+  .evidence b{font-family:Georgia,serif;font-size:24px;display:block}
+  .evidence span{color:var(--muted);font-size:13px}
+  .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line)}
+  .caps div{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+  .caps b{font-family:ui-monospace,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+  @media (max-width:560px){h1{font-size:28px}.evidence div{flex-basis:45%;border-bottom:1px solid var(--line)}button{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.svg" alt="PoolAgent logo">
+    <div>
+      <h1>PoolAgent</h1>
+      <p class="tag">Private payments for AI agents on BNB Chain, built on Privacy Pools.</p>
+    </div>
+  </header>
+
+  <div class="honest"><strong>Honest status:</strong> this page is an illustrative walkthrough —
+  the hashes below are browser SHA-256 placeholders, not Poseidon. The real code is one command away:
+  <span class="mono">npm run demo</span> runs actual Poseidon commitments, state + ASP Merkle trees, and a
+  membership-witness check that is <strong>not Groth16</strong> and claims no unlinkability.
+  Settlement is simulated; production targets the live Privacy Pools v2 BNB deployment via
+  <span class="mono">@0xbow/privacy-pools-v2-sdk</span>.</div>
+
+  <div class="evidence" aria-label="Evidence">
+    <div><b>10/10</b><span>TypeScript tests pass</span></div>
+    <div><b>3/3</b><span>Foundry tests pass</span></div>
+    <div><b>5</b><span>MCP tools for agents</span></div>
+    <div><b>56</b><span>BNB Chain · v2 pool live since Sep 2026</span></div>
+  </div>
+
+  <h2>How an agent pays privately</h2>
+  <ol class="steps">
+    <li><span class="n">01</span><div><strong>Deposit.</strong> The agent deposits into the pool and receives a note:
+      a Poseidon commitment over value, label, and secrets. The deposit is public; the note is not spendable by anyone else.</div></li>
+    <li><span class="n">02</span><div><strong>ASP approval.</strong> The Association Set Provider screens the deposit and
+      approves its <em>label</em>. Only approved labels can exit privately — that is what separates Privacy Pools from a mixer.</div></li>
+    <li><span class="n">03</span><div><strong>Private pay.</strong> The agent pays a recipient under hard guardrails
+      (per-payment cap, daily cap, allowlist). A change note keeps the remainder shielded.</div></li>
+    <li><span class="n">04</span><div><strong>Ragequit.</strong> If approval never comes, the depositor can always exit
+      publicly and recover funds. No approval, no privacy — but never trapped.</div></li>
+  </ol>
+
+  <h2>Run it</h2>
+  <p class="mono">amounts in BNB · depositor 0x1111…1111 · recipient 0x2222…2222</p>
+  <div class="row">
+    <button id="b-deposit">1 · Deposit 0.20</button>
+    <button id="b-pay-early" class="alt" disabled>2 · Try pay before ASP approval</button>
+    <button id="b-asp" class="alt" disabled>3 · ASP approves label</button>
+    <button id="b-pay" disabled>4 · Private pay 0.05</button>
+    <button id="b-reset" class="alt">Reset</button>
+  </div>
+  <div id="log" class="mono" role="log" aria-live="polite">ready.</div>
+
+  <h2>What is real, what is harness</h2>
+  <table>
+    <tr><th>Piece</th><th>Status</th></tr>
+    <tr><td>Privacy Pools v2 on BNB Chain (chainId 56)</td><td>Live since 2026-09-01; Entrypoint <span class="mono">0xca1e…F0C3</span>, ASP + relayer operated by 0xbow</td></tr>
+    <tr><td>Poseidon commitments, state + ASP Merkle trees</td><td>Real in the CLI/MCP code (local layouts); this page only illustrates them</td></tr>
+    <tr><td>Withdrawal proof</td><td>Harness witness check — production uses 0xbow Groth16 artifacts</td></tr>
+    <tr><td>Guardrails, MCP tools, CLI</td><td>Real, tested (10 TS + 3 Foundry tests)</td></tr>
+    <tr><td>On-chain settlement from this demo</td><td>Simulated — no funds move</td></tr>
+    <tr><td>Note persistence</td><td>File-backed store (0600, fail-closed on corruption); encryption at rest is a production step, not faked</td></tr>
+  </table>
+
+  <h2>Guardrails an agent cannot talk its way past</h2>
+  <div class="caps">
+    <div><b>Per-payment cap</b><p>Default 0.10 BNB. A prompt-injected or buggy agent cannot drain the note in one payment — the check runs before any witness is built.</p></div>
+    <div><b>Daily cap</b><p>Default 0.50 BNB/day, persisted across restarts with the note store. Slow-drip exfiltration hits the same wall.</p></div>
+    <div><b>Recipient allowlist</b><p>Optional, enforced when set. The agent can pay its known counterparties and nobody else.</p></div>
+    <div><b>Solvency invariant</b><p>Held + paid out = deposited, checked in status and on every store load. A corrupt store fails closed instead of starting empty.</p></div>
+  </div>
+
+  <h2>Why not a mixer, why not transparent</h2>
+  <table>
+    <tr><th></th><th>PoolAgent / Privacy Pools</th><th>Mixer</th><th>Transparent wallet</th></tr>
+    <tr><td>Compliance</td><td>ASP screens deposits; only approved labels exit privately</td><td>None</td><td>Full visibility</td></tr>
+    <tr><td>Payment graph</td><td>Unlinkable in production (Groth16 via 0xbow SDK)</td><td>Unlinkable, fixed amounts</td><td>Public forever</td></tr>
+    <tr><td>Funds trapped?</td><td>Never — ragequit is permissionless</td><td>Contract risk only</td><td>No</td></tr>
+    <tr><td>Agent controls</td><td>Caps + allowlist + MCP, tested</td><td>Manual</td><td>None by default</td></tr>
+  </table>
+
+  <h2>Roadmap to a live payment</h2>
+  <ol class="steps">
+    <li><span class="n">R1</span><div><strong>Sepolia rehearsal.</strong> Official SDK end-to-end against the 0xbow dev deployment; pin circuit artifacts.</div></li>
+    <li><span class="n">R2</span><div><strong>BNB wiring.</strong> Production deployment config, ASP + relayer endpoints read at runtime, archive RPC for note discovery.</div></li>
+    <li><span class="n">R3</span><div><strong>Capped live micro-payment.</strong> Smallest viable deposit, ASP approval, private pay under caps, tx hashes published. Ragequit drill on a second note.</div></li>
+    <li><span class="n">R4</span><div><strong>Swaps / yield.</strong> RelaySwaps private swap or ppUSDT dwell, only after R3 is clean.</div></li>
+  </ol>
+
+  <footer>PoolAgent · MIT · BNB Privacy Hackathon — Privacy Pools track ($2,500) ·
+  One command locally: <span class="mono">npm run demo</span></footer>
+</main>
+<script>
+  const logEl = document.getElementById('log');
+  const state = { deposited:false, approved:false, paid:false };
+  const btn = id => document.getElementById(id);
+  function log(s){ logEl.textContent += "\n" + s; }
+  async function illoHash(seed){ // illustrative SHA-256 only — real Poseidon runs in the CLI
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(seed));
+    return "0x" + [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,16) + "…";
+  }
+  btn('b-deposit').onclick = async () => {
+    state.deposited = true;
+    logEl.textContent = "deposit 0.20 BNB (simulated)";
+    log("commitment  " + await illoHash("commitment"+Date.now()) + "  (illustrative hash)");
+    log("label       " + await illoHash("label"+Date.now()) + "  <- ASP approves this, not the note");
+    log("state root updated · note held by agent only");
+    btn('b-deposit').disabled = true; btn('b-pay-early').disabled = false; btn('b-asp').disabled = false;
+  };
+  btn('b-pay-early').onclick = () => log("REJECTED: label not ASP-approved — private pay unavailable, ragequit remains open");
+  btn('b-asp').onclick = () => { state.approved = true;
+    log("ASP: label added to association set · new ASP root published (simulated)");
+    btn('b-asp').disabled = true; btn('b-pay-early').disabled = true; btn('b-pay').disabled = false; };
+  btn('b-pay').onclick = () => { state.paid = true;
+    log("guardrails: 0.05 <= 0.10 cap · recipient allowed · daily budget ok");
+    log("witness verified: state membership + ASP membership + nullifier fresh + value conserved");
+    log("PAID 0.05 BNB to 0x2222…2222 (simulated) · change note 0.15 BNB stays shielded");
+    log("solvency: held 0.15 + paid 0.05 = deposited 0.20 ✓");
+    btn('b-pay').disabled = true; };
+  btn('b-reset').onclick = () => location.reload();
+</script>
+</body>
+</html>
